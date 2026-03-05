@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BLDEACET — Career Compass (Final)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* -------- HOME HERO MODERN UI -------- */
+        .home-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 18px 18px 20px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+            gap: 18px;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(78, 161, 255, 0.25), transparent 55%),
+                radial-gradient(circle at 100% 100%, rgba(10, 102, 194, 0.18), transparent 50%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.35));
+        }
+
+        .home-hero::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(78, 161, 255, 0.06), transparent 60%),
+                radial-gradient(circle at 90% 100%, rgba(10, 102, 194, 0.06), transparent 60%);
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .home-hero-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-left h1 {
+            font-size: 26px;
+            line-height: 1.2;
+            margin: 8px 0 6px;
+        }
+
+        .home-highlight {
+            background: linear-gradient(120deg, var(--accent-2), #6ee7ff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .home-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        }
+
+        .home-sub {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 4px;
+            max-width: 360px;
+        }
+
+        .home-cta-row {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn-ghost-light {
+            padding: 9px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(3, 7, 18, 0.7);
+            color: var(--muted);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-ghost-light span {
+            color: var(--accent-2);
+            font-weight: 500;
+        }
+
+        /* small chips */
+        .home-chip-row {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .home-chip {
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            color: var(--muted);
+        }
+
+        /* Right side mini-dashboard */
+        .home-right {
+            position: relative;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(6, 12, 24, 0.92);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .home-right-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .home-right-title {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .home-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .metric-card-mini {
+            padding: 7px 8px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.96);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            font-size: 11px;
+        }
+
+        .metric-label-mini {
+            color: var(--muted);
+        }
+
+        .metric-value-mini {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .metric-tag-mini {
+            margin-top: 2px;
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* progress */
+        .home-progress-wrap {
+            margin-top: 10px;
+        }
+
+        .home-progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .home-progress-bar {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            overflow: hidden;
+        }
+
+        .home-progress-fill {
+            height: 100%;
+            width: 68%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        /* badges bottom row */
+        .home-bottom-row {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .home-status-badge {
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(21, 128, 61, 0.12);
+            border: 1px solid rgba(22, 163, 74, 0.5);
+            color: #bbf7d0;
+        }
+
+        /* responsive */
+        @media(max-width:900px) {
+            .home-hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+
+        .auth-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 8px;
+        }
+
+        .auth-link-btn {
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(5, 9, 18, 0.8);
+            color: #e8f4ff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .auth-link-btn.primary {
+            border: none;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            font-weight: 600;
+        }
+
+
+        :root {
+            --bg: #07101a;
+            --card: #0f1720;
+            --muted: #9fb4c8;
+            --accent: #0a66c2;
+            --accent-2: #4ea1ff;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', system-ui, Arial;
+            background: linear-gradient(180deg, var(--bg), #021018);
+            color: #e8f4ff;
+            min-height: 100vh;
+        }
+
+        header {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            background: #081323;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            z-index: 50;
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white
+        }
+
+        .hamburger {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .layout {
+            display: flex;
+            gap: 24px;
+            padding-top: 96px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        main {
+            flex: 1;
+            padding: 18px;
+            min-height: calc(100vh - 120px)
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.02));
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            color: var(--accent-2);
+            margin-bottom: 10px;
+        }
+
+        .cta {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .ghost {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: transparent;
+            color: inherit;
+            margin-top: 6px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical
+        }
+
+        .drawer-panel {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 56px;
+            height: 56px;
+            z-index: 90
+        }
+
+        .drawer-expanded {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            width: 340px;
+            max-width: 92vw;
+            padding: 16px;
+            background: linear-gradient(180deg, rgba(6, 12, 20, 0.98), rgba(8, 14, 20, 0.95));
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            display: none;
+            z-index: 100;
+        }
+
+        .dash-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .dash-links button {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.02);
+            color: #e8f4ff;
+            text-align: left;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .dash-links button:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .suggest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .suggest-card {
+            background: #071926;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .chat-box {
+            background: rgba(255, 255, 255, 0.01);
+            padding: 12px;
+            border-radius: 10px;
+            height: 220px;
+            overflow: auto;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .link-list a {
+            color: var(--accent-2);
+            display: block;
+            margin: 6px 0;
+            text-decoration: none
+        }
+
+        .roadmap-card {
+            background: #071926;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            line-height: 1.5
+        }
+
+        /* Placement section extra styles */
+        .placement-subtitle {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .phase-card {
+            background: #071926;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phase-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 4px;
+        }
+
+        .phase-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .phase-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(10, 102, 194, 0.1);
+            color: var(--accent-2);
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .phase-list {
+            font-size: 12px;
+            color: var(--muted);
+            padding-left: 16px;
+            margin: 4px 0 0;
+        }
+
+        .phase-list li {
+            margin-bottom: 4px;
+        }
+
+        .phase-badge {
+            position: absolute;
+            right: -14px;
+            top: -14px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(78, 161, 255, 0.4), transparent 60%);
+            opacity: 0.8;
+        }
+
+        @media (max-width:900px) {
+            .drawer-expanded {
+                left: 12px;
+                right: 12px;
+                bottom: 18px;
+                width: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <div class="logo">BC</div>
+            <div>
+                <div style="font-weight:700">BLDEACET — Career Compass</div>
+                <div style="font-size:12px;color:var(--muted)">Placement & Student Progress</div>
+            </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px">
+            <div style="text-align:right">
+                <div style="font-size:12px;color:var(--muted)">Welcome,</div>
+                <div style="font-weight:700" id="header-student">Student</div>
+            </div>
+
+            <!-- NEW: Login / Signup shortcuts -->
+            <div class="auth-links">
+                <a href="login.html" class="auth-link-btn">Login</a>
+                <a href="signup.html" class="auth-link-btn primary">Sign Up</a>
+            </div>
+
+            <div id="drawerToggle" class="hamburger" title="Open Dashboard" onclick="toggleDrawer()">
+                <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="20" height="2" rx="1" fill="white" />
+                    <rect y="5" width="20" height="2" rx="1" fill="white" />
+                    <rect y="10" width="20" height="2" rx="1" fill="white" />
+                </svg>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Drawer -->
+    <div id="drawer" class="drawer-expanded" aria-hidden="true" role="dialog">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+                <div style="font-weight:700">Dashboard</div>
+                <div style="font-size:12px;color:var(--muted)">Quick access</div>
+            </div>
+            <div><button class="ghost" onclick="closeDrawer()">✕</button></div>
+        </div>
+        <div class="dash-links">
+            <button onclick="openSection('home')">Home</button>
+            <button onclick="openSection('info')">Student Info</button>
+            <button onclick="openSection('activity')">Year-wise Activity</button>
+            <button onclick="openSection('suggestions')">Suggestions</button>
+            <button onclick="openSection('chatbot')">Chatbot</button>
+            <button onclick="openSection('aptitude')">Aptitude & Links</button>
+            <button onclick="openSection('roadmap')">Branch Roadmap</button>
+            <button onclick="openSection('placement')">Placement Stages</button>
+            <button onclick="openSection('notifications')">Notifications</button>
+            <button class="ghost" onclick="logout()" style="color:#ff6b6b">Logout</button>
+        </div>
+    </div>
+
+    <div class="layout">
+        <main>
+
+            <!-- HOME -->
+            <!-- HOME -->
+            <section id="home" class="card home-hero" aria-live="polite">
+                <div class="home-hero-inner home-left">
+                    <div class="home-pill">
+                        <span class="dot"></span>
+                        BLDEACET • CAREER COMPASS
+                    </div>
+                    <h1>
+                        Plan your <span class="home-highlight">1st–4th year</span><br />
+                        and land the right opportunity.
+                    </h1>
+                    <div class="home-sub">
+                        Track your growth, get branch-wise roadmaps and prepare for aptitude, coding, technical and HR
+                        rounds – all
+                        from one simple dashboard.
+                    </div>
+
+                    <div class="home-cta-row">
+                        <button class="cta" onclick="openSection('placement')">
+                            View Placement Stages
+                        </button>
+                        <button class="btn-ghost-light" onclick="openSection('suggestions')">
+                            See smart plan for <span>your profile</span>
+                        </button>
+                    </div>
+
+                    <div class="home-chip-row">
+                        <div class="home-chip">Year-wise activity log</div>
+                        <div class="home-chip">Stream-specific roadmap</div>
+                        <div class="home-chip">Aptitude & coding resources</div>
+                        <div class="home-chip">Career guidance chatbot</div>
+                    </div>
+                </div>
+
+                <div class="home-hero-inner home-right">
+                    <div class="home-right-header">
+                        <div class="home-right-title">Today’s readiness snapshot</div>
+                        <div>Student: <span id="home-student-name" style="color:#e5f2ff;font-weight:600;">Guest</span>
+                        </div>
+                    </div>
+
+                    <div class="home-metrics">
+                        <div class="metric-card-mini">
+                            <div class="metric-label-mini">Aptitude</div>
+                            <div class="metric-value-mini">30–45m</div>
+                            <div class="metric-tag-mini">Daily timed practice</div>
+                        </div>
+                        <div class="metric-card-mini">
+                            <div class="metric-label-mini">Coding / Core</div>
+                            <div class="metric-value-mini">1 hr</div>
+                            <div class="metric-tag-mini">DSA / branch subjects</div>
+                        </div>
+                        <div class="metric-card-mini">
+                            <div class="metric-label-mini">Profile</div>
+                            <div class="metric-value-mini">Projects</div>
+                            <div class="metric-tag-mini">Build & refine</div>
+                        </div>
+                        <div class="metric-card-mini">
+                            <div class="metric-label-mini">Communication</div>
+                            <div class="metric-value-mini">15m</div>
+                            <div class="metric-tag-mini">English & HR prep</div>
+                        </div>
+                    </div>
+
+                    <div class="home-progress-wrap">
+                        <div class="home-progress-label">
+                            <span>Overall placement readiness (demo)</span>
+                            <span>~ 68%</span>
+                        </div>
+                        <div class="home-progress-bar">
+                            <div class="home-progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="home-bottom-row">
+                        <div>
+                            <div>Next best steps:</div>
+                            <div style="margin-top:2px;">
+                                • Save your student info &nbsp;• Log current year activity &nbsp;• Generate suggestions
+                            </div>
+                        </div>
+                        <div class="home-status-badge">
+                            Live • Dashboard linked
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- STUDENT INFO -->
+            <section id="info" class="card" style="display:none">
+                <div class="section-title">Student Information</div>
+                <label>Full Name</label>
+                <input id="name" type="text" placeholder="Your name" />
+                <label style="margin-top:8px">Registration Number</label>
+                <input id="regno" type="text" placeholder="Reg no" />
+                <label style="margin-top:8px">Branch</label>
+                <select id="branch">
+                    <option value="">Select Branch</option>
+                    <option>CSE</option>
+                    <option>ECE</option>
+                    <option>EEE</option>
+                    <option>Mechanical</option>
+                    <option>Civil</option>
+                    <option>AI & DS</option>
+                    <option>IT</option>
+                </select>
+                <label style="margin-top:8px">Year of Study</label>
+                <select id="year">
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+                <div style="height:10px"></div>
+                <button class="cta" onclick="saveStudentInfo()">Save</button>
+                <div id="info-msg" style="margin-top:8px;color:var(--muted)"></div>
+            </section>
+
+            <!-- ACTIVITY -->
+            <section id="activity" class="card" style="display:none">
+                <div class="section-title">Year-wise Activity Tracking</div>
+                <label>1st Year</label>
+                <textarea id="yr1" placeholder="1st Year activities"></textarea>
+                <label style="margin-top:8px">2nd Year</label>
+                <textarea id="yr2" placeholder="2nd Year activities"></textarea>
+                <label style="margin-top:8px">3rd Year</label>
+                <textarea id="yr3" placeholder="3rd Year activities"></textarea>
+                <label style="margin-top:8px">4th Year</label>
+                <textarea id="yr4" placeholder="4th Year activities"></textarea>
+                <div style="height:10px"></div>
+                <button class="cta" onclick="saveActivity()">Save Activity</button>
+                <div id="act-msg" style="margin-top:8px;color:var(--muted)"></div>
+            </section>
+
+            <!-- SUGGESTIONS -->
+            <section id="suggestions" class="card" style="display:none">
+                <div class="section-title">🎯 Smart Suggestions</div>
+                <div style="color:var(--muted)">Personalized guidance based on your branch, year, saved activities and
+                    chosen goal.</div>
+                <div style="margin-top:10px" class="suggest-controls">
+                    <select id="goal-select">
+                        <option value="placement">Placement Focus</option>
+                        <option value="higher">Higher Studies</option>
+                        <option value="startup">Startup Path</option>
+                        <option value="general">General Growth</option>
+                    </select>
+                    <button class="cta" onclick="loadSuggestions()">Generate Suggestions</button>
+                </div>
+                <div id="suggest-output" class="suggest-grid">
+                    <div class="suggest-card"><strong>Tip</strong>
+                        <div style="color:var(--muted);margin-top:6px">Save Student Info & Activity to unlock targeted
+                            suggestions.</div>
+                    </div>
+                </div>
+                <div id="suggest-footer" style="margin-top:12px;color:var(--muted);font-size:13px"></div>
+            </section>
+
+            <!-- CHATBOT -->
+            <section id="chatbot" class="card" style="display:none">
+                <div class="section-title">Career Guidance Chatbot</div>
+                <div id="chat-box" class="chat-box" aria-live="polite"></div>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                    <input id="chat-input" placeholder="Ask about placement, internships, aptitude, resume..."
+                        onkeydown="if(event.key==='Enter') sendMessage()" />
+                    <button class="cta" onclick="sendMessage()">Send</button>
+                </div>
+                <div style="margin-top:10px;color:var(--muted);font-size:13px">Examples: "How to get placed in 7th sem",
+                    "Best internships for CSE", "Resume tips", "Aptitude resources"</div>
+            </section>
+
+            <!-- APTITUDE LINKS -->
+            <section id="aptitude" class="card" style="display:none">
+                <div class="section-title">Aptitude & Skill Resources</div>
+                <div class="link-list">
+                    <a href="https://www.indiabix.com" target="_blank">IndiaBix — Aptitude Practice (quant, reasoning,
+                        verbal)</a>
+                    <a href="https://www.geeksforgeeks.org/aptitude-questions-and-answers/"
+                        target="_blank">GeeksforGeeks — Aptitude & Interview Prep</a>
+                    <a href="https://www.udemy.com" target="_blank">Udemy — Practical paid courses (DSA, Communication,
+                        Interview)</a>
+                    <a href="https://www.coursera.org" target="_blank">Coursera — Communication & Professional
+                        Courses</a>
+                    <a href="https://www.toastmasters.org" target="_blank">Toastmasters — Public Speaking &
+                        Communication</a>
+                    <a href="https://www.hackerrank.com" target="_blank">HackerRank — Practice coding & aptitude</a>
+                </div>
+                <div style="margin-top:12px;color:var(--muted)">Tip: do short timed tests (30–45 minutes) daily and
+                    track improvement.</div>
+            </section>
+
+            <!-- ROADMAP -->
+            <section id="roadmap" class="card" style="display:none">
+                <div class="section-title">Branch Roadmap</div>
+                <label>Select Branch</label>
+                <select id="roadmap-branch" onchange="renderRoadmap()">
+                    <option value="">Select Branch</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="AI & DS">AI & DS</option>
+                    <option value="IT">IT</option>
+                    <option value="Civil">Civil</option>
+                </select>
+
+                <label style="margin-top:8px">Select Year</label>
+                <select id="roadmap-year" onchange="renderRoadmap()">
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year</option>
+                </select>
+
+                <div id="roadmap-output" class="roadmap-card" style="margin-top:12px">Choose branch & year to view a
+                    detailed roadmap.</div>
+            </section>
+
+            <!-- PLACEMENT STAGES -->
+            <section id="placement" class="card" style="display:none">
+                <div class="section-title">Placement Stages Overview</div>
+                <div class="placement-subtitle">
+                    Understand the 4 main phases most companies follow. Use this to plan your preparation and mock
+                    tests.
+                </div>
+                <div class="phase-grid">
+                    <!-- Aptitude -->
+                    <div class="phase-card">
+                        <div class="phase-badge"></div>
+                        <div class="phase-label">Phase 1</div>
+                        <div class="phase-title">Aptitude Round</div>
+                        <div class="phase-chip">Quant · Logical · Verbal</div>
+                        <ul class="phase-list">
+                            <li>30–60 min online MCQ test.</li>
+                            <li>Quant (percentages, ratios, time & work, probability).</li>
+                            <li>Logical reasoning & puzzles.</li>
+                            <li>Basic English – grammar, comprehension, sentence correction.</li>
+                        </ul>
+                    </div>
+                    <!-- Coding -->
+                    <div class="phase-card">
+                        <div class="phase-badge"></div>
+                        <div class="phase-label">Phase 2</div>
+                        <div class="phase-title">Coding Round</div>
+                        <div class="phase-chip">DSA · Pattern · Debugging</div>
+                        <ul class="phase-list">
+                            <li>1–3 coding problems on platforms like HackerRank/CodeChef.</li>
+                            <li>Focus on arrays, strings, hashing, basic DP.</li>
+                            <li>Language usually C++ / Java / Python.</li>
+                            <li>Important for product & IT roles.</li>
+                        </ul>
+                    </div>
+                    <!-- Technical -->
+                    <div class="phase-card">
+                        <div class="phase-badge"></div>
+                        <div class="phase-label">Phase 3</div>
+                        <div class="phase-title">Technical Interview</div>
+                        <div class="phase-chip">CS/Core Subjects · Projects</div>
+                        <ul class="phase-list">
+                            <li>Deep dive into projects – what, why, how, tech stack.</li>
+                            <li>Questions from core subjects (OS, DBMS, CN, core branch).</li>
+                            <li>Whiteboard / laptop problem solving.</li>
+                            <li>For core branches – domain problems & practical scenarios.</li>
+                        </ul>
+                    </div>
+                    <!-- HR -->
+                    <div class="phase-card">
+                        <div class="phase-badge"></div>
+                        <div class="phase-label">Phase 4</div>
+                        <div class="phase-title">HR & Behavioural Round</div>
+                        <div class="phase-chip">Communication · Attitude</div>
+                        <ul class="phase-list">
+                            <li>Questions like “Tell me about yourself”, strengths, weaknesses.</li>
+                            <li>Check cultural fit, stability, teamwork, leadership.</li>
+                            <li>Basic discussion on salary, location, joining date.</li>
+                            <li>Be honest, confident and clear in communication.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div style="margin-top:14px;font-size:13px;color:var(--muted)">
+                    Tip: Map each phase to your weekly routine – aptitude (daily short tests), coding (problem sets),
+                    technical (project revision & core subjects), and HR (mock interviews).
+                </div>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section id="notifications" class="card" style="display:none">
+                <div class="section-title">Notifications</div>
+                <ul id="notification-list" style="color:var(--muted)">
+                    <li>No new notifications</li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        /* ---------------- Navigation & Drawer ---------------- */
+        let drawerOpen = false;
+        const drawer = document.getElementById('drawer');
+        function toggleDrawer() { drawerOpen = !drawerOpen; drawer.style.display = drawerOpen ? 'block' : 'none'; }
+        function closeDrawer() { drawerOpen = false; drawer.style.display = 'none'; }
+        function openSection(id) {
+            const sectionIds = ['home', 'info', 'activity', 'suggestions', 'chatbot', 'aptitude', 'roadmap', 'placement', 'notifications'];
+            sectionIds.forEach(s => {
+                const el = document.getElementById(s);
+                if (!el) return;
+                el.style.display = (s === id) ? 'block' : 'none';
+            });
+            const act = document.getElementById(id);
+            if (act) { act.style.transform = 'translateY(4px)'; setTimeout(() => act.style.transform = 'none', 180); }
+            closeDrawer();
+        }
+
+        /* show home initially */
+        openSection('home');
+
+        /* ---------------- Save / Load Student & Activity ---------------- */
+        function saveStudentInfo() {
+            const name = (document.getElementById('name') || {}).value || '';
+            const reg = (document.getElementById('regno') || {}).value || '';
+            const branch = (document.getElementById('branch') || {}).value || '';
+            const year = (document.getElementById('year') || {}).value || '';
+
+            if (!name || !branch || !year) {
+                document.getElementById('info-msg').innerText = 'Please fill Name, Branch and Year.';
+                return;
+            }
+            const data = { name, reg, branch, year };
+            localStorage.setItem('studentData', JSON.stringify(data));
+            document.getElementById('info-msg').innerText = 'Saved ✓';
+            document.getElementById('header-student').innerText = name;
+            loadSuggestions();
+            setTimeout(() => document.getElementById('info-msg').innerText = '', 2000);
+        }
+
+        function saveActivity() {
+            const a = {
+                yr1: (document.getElementById('yr1') || {}).value || '',
+                yr2: (document.getElementById('yr2') || {}).value || '',
+                yr3: (document.getElementById('yr3') || {}).value || '',
+                yr4: (document.getElementById('yr4') || {}).value || ''
+            };
+            localStorage.setItem('activityData', JSON.stringify(a));
+            document.getElementById('act-msg').innerText = 'Saved ✓';
+            setTimeout(() => document.getElementById('act-msg').innerText = '', 1800);
+        }
+
+        /* preload saved data */
+        function loadSavedData() {
+            try {
+                const s = JSON.parse(localStorage.getItem('studentData') || '{}');
+                if (s && Object.keys(s).length) {
+                    if (document.getElementById('name')) document.getElementById('name').value = s.name || '';
+                    if (document.getElementById('regno')) document.getElementById('regno').value = s.reg || '';
+                    if (document.getElementById('branch')) document.getElementById('branch').value = s.branch || '';
+                    if (document.getElementById('year')) document.getElementById('year').value = s.year || '';
+                    document.getElementById('header-student').innerText = s.name || 'Student';
+                    if (document.getElementById('home-student-name')) {
+                        document.getElementById('home-student-name').innerText = s.name || 'Guest';
+                    }
+                }
+
+                const a = JSON.parse(localStorage.getItem('activityData') || '{}');
+                if (a && Object.keys(a).length) {
+                    if (document.getElementById('yr1')) document.getElementById('yr1').value = a.yr1 || '';
+                    if (document.getElementById('yr2')) document.getElementById('yr2').value = a.yr2 || '';
+                    if (document.getElementById('yr3')) document.getElementById('yr3').value = a.yr3 || '';
+                    if (document.getElementById('yr4')) document.getElementById('yr4').value = a.yr4 || '';
+                }
+            } catch (e) { }
+        }
+
+        /* ---------------- Smart Suggestions ---------------- */
+        function loadSuggestions() {
+            const output = document.getElementById('suggest-output');
+            const footer = document.getElementById('suggest-footer');
+            const goal = (document.getElementById('goal-select') || {}).value || 'placement';
+            let student = {};
+            try { student = JSON.parse(localStorage.getItem('studentData') || '{}'); } catch (e) { student = {}; }
+
+            if (!student || !student.branch || !student.year) {
+                output.innerHTML = `<div class="suggest-card"><strong>Action required</strong><div style="color:var(--muted);margin-top:6px">Please save Student Info (name, branch & year) to receive targeted suggestions.</div></div>`;
+                footer.innerText = '';
+                return;
+            }
+
+            const base = {
+                "CSE": { skills: ["DSA & Problem Solving", "Object Oriented Programming", "System Design basics", "Web / Backend basics", "Git & Version Control"], interns: [["Infosys", "SWE Intern", "3rd sem+"], ["Zoho", "Dev Intern", "3rd sem+"]] },
+                "ECE": { skills: ["Analog & Digital Electronics", "Microcontrollers", "Embedded C", "Signals & Systems", "PCB basics"], interns: [["Texas Instruments", "Embedded Intern", "3rd sem+"], ["Bosch", "Hardware Intern", "3rd sem+"]] },
+                "EEE": { skills: ["Circuit Theory", "Power Systems", "Control Systems", "MATLAB"], interns: [["PowerGrid", "Testing Intern", "3rd sem+"], ["ABB", "R&D Intern", "3rd sem+"]] },
+                "Mechanical": { skills: ["Engineering Drawing & CAD", "Thermodynamics", "Machine Design", "Manufacturing Processes"], interns: [["Tata Motors", "Design Intern", "3rd sem+"], ["L&T", "Plant Intern", "3rd sem+"]] },
+                "AI & DS": { skills: ["Python", "Statistics & Linear Algebra", "ML Basics (scikit-learn)", "Data Cleaning & Visualization"], interns: [["DataLab", "Data Intern", "3rd sem+"], ["MLStartup", "ML Intern", "3rd sem+"]] },
+                "IT": { skills: ["Networking basics", "Scripting", "Web Dev", "Databases"], interns: [["Local IT", "Support Intern", "2nd sem+"], ["Startup", "Web Intern", "2nd sem+"]] },
+                "Civil": { skills: ["Surveying basics", "Strength of Materials", "AutoCAD for Civil", "Site Management"], interns: [["ConstructionCo", "Site Intern", "3rd sem+"], ["DesignFirm", "Junior Designer", "3rd sem+"]] }
+            };
+
+            function normalizeBranch(b) {
+                if (!b) return '';
+                b = b.trim();
+                if (/ai/i.test(b) && /ds/i.test(b)) return 'AI & DS';
+                if (/cse/i.test(b)) return 'CSE';
+                if (/ece/i.test(b)) return 'ECE';
+                if (/eee/i.test(b)) return 'EEE';
+                if (/mech/i.test(b) || /mechanical/i.test(b)) return 'Mechanical';
+                if (/it/i.test(b) && !/ai/i.test(b)) return 'IT';
+                if (/civil/i.test(b)) return 'Civil';
+                return b;
+            }
+
+            const branchKey = normalizeBranch(student.branch);
+            const branchData = base[branchKey] || { skills: ["Core fundamentals", "Domain projects"], interns: [] };
+
+            const yearFocus = {
+                "1": { top: "Foundation & exploration", actions: ["Complete basic programming & math", "Join clubs & workshops"] },
+                "2": { top: "Skill building", actions: ["Start projects", "Learn Git & problem solving"] },
+                "3": { top: "Internships & specialization", actions: ["Apply for internships", "Take advanced courses"] },
+                "4": { top: "Placement readiness", actions: ["Mock interviews", "Finalize portfolio"] }
+            };
+
+            const yf = yearFocus[student.year] || yearFocus["1"];
+
+            const tactics = {
+                placement: [
+                    `Practice aptitude daily (IndiaBix / GfG) and solve DSA problems (1 hour/day).`,
+                    `Target internships: ${branchData.interns.length ? branchData.interns.map(x => `${x[0]} (${x[1]}, from ${x[2]})`).join('; ') : 'Local startups & college labs'}.`,
+                    `Schedule mock interviews weekly; refine projects and resume.`
+                ],
+                higher: [
+                    `Focus on math, theory and concept clarity for GATE/GRE depending on target.`,
+                    `Start reading 1 research paper or project with depth this semester.`,
+                    `Plan timeline for applications (deadlines, SOP, recommendations).`
+                ],
+                startup: [
+                    `Build an MVP addressing a problem; iterate and get feedback.`,
+                    `Prepare a 1-page pitch and find mentors / incubators.`,
+                    `Learn basics of product-market fit and simple metrics.`
+                ],
+                general: [
+                    `Balance theory & practice: build small projects and showcase them.`,
+                    `Work on communication and time-management skills.`,
+                    `Contribute to college projects / clubs for demonstrable experience.`
+                ]
+            };
+
+            const activities = JSON.parse(localStorage.getItem('activityData') || '{}');
+            const activityMsgs = [];
+            if (activities.yr1) activityMsgs.push('1st year activities recorded.');
+            if (activities.yr2) activityMsgs.push('2nd year activities recorded.');
+            if (activities.yr3) activityMsgs.push('3rd year activities recorded — good for internship evidence.');
+            if (activities.yr4) activityMsgs.push('4th year activities recorded — focus on placements.');
+
+            let html = '';
+            html += `<div class="suggest-card"><strong>Hi ${escape(student.name)}</strong><div style="color:var(--muted);margin-top:6px">Branch: ${escape(student.branch)} • Year: ${escape(student.year)} • Goal: ${escape(goal)}</div></div>`;
+
+            html += `<div class="suggest-card"><strong>Core skills to build</strong><ul style="margin-top:8px">${branchData.skills.slice(0, 6).map(s => `<li style="margin:6px 0">${escape(s)}</li>`).join('')}</ul></div>`;
+
+            (tactics[goal] || tactics['general']).forEach(t => {
+                html += `<div class="suggest-card"><strong>Action</strong><div style="color:var(--muted);margin-top:6px">${escape(t)}</div></div>`;
+            });
+
+            if (branchData.interns && branchData.interns.length) {
+                html += `<div class="suggest-card"><strong>Internship ideas (likely sem)</strong><ul style="margin-top:8px">${branchData.interns.map(i => `<li style="margin:6px 0">${escape(i[0])} — ${escape(i[1])} (${escape(i[2])})</li>`).join('')}</ul></div>`;
+            } else {
+                html += `<div class="suggest-card"><strong>Internship tip</strong><div style="color:var(--muted);margin-top:6px">If you have no internships listed, start applying for small startup/college lab internships now.</div></div>`;
+            }
+
+            if (activityMsgs.length) {
+                html += `<div class="suggest-card"><strong>From your saved activities</strong><div style="color:var(--muted);margin-top:6px">${escape(activityMsgs.join(' • '))}</div></div>`;
+            } else {
+                html += `<div class="suggest-card"><strong>Action</strong><div style="color:var(--muted);margin-top:6px">Add year-wise activities to get timeline-specific suggestions.</div></div>`;
+            }
+
+            html += `<div class="suggest-card"><strong>Urgent advice</strong><div style="color:var(--muted);margin-top:6px">${escape(urgentAdvice(student.year, goal))}</div></div>`;
+
+            output.innerHTML = html;
+            footer.innerText = `Generated on ${new Date().toLocaleString()}. Use along with placement cell guidance.`;
+
+            function escape(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+        }
+
+        function urgentAdvice(year, goal) {
+            if (!year) return 'Select your year to get timeline-based urgent advice.';
+            if (year === '4') {
+                if (goal === 'placement') return 'Final year — prioritize company prep, finalize resume & attempt daily mock interviews.';
+                if (goal === 'higher') return 'Apply to universities now; check deadlines for SOP & recommendations.';
+                return 'Focus on finishing key deliverables, prepare mock interviews weekly.';
+            }
+            if (year === '3') {
+                return '3rd year is critical — secure 1 internship this year to boost placements next year.';
+            }
+            if (year === '2') {
+                return '2nd year — complete 2 small projects & learn Git; this helps when applying for internships.';
+            }
+            return '1st year — build fundamentals and join college clubs.';
+        }
+
+        /* ---------------- Chatbot ---------------- */
+        function appendChat(sender, text, style) {
+            const box = document.getElementById('chat-box');
+            const wrap = document.createElement('div');
+            wrap.style.margin = '8px 0';
+            wrap.innerHTML = `<strong>${escapeHtml(sender)}:</strong> ${escapeHtml(text)}`;
+            if (style && style.background) wrap.style.background = style.background;
+            box.appendChild(wrap);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendMessage() {
+            const inp = document.getElementById('chat-input');
+            const qraw = (inp.value || '').trim();
+            if (!qraw) return;
+            appendChat('You', qraw);
+            inp.value = '';
+
+            const q = qraw.toLowerCase();
+            let reply = "I can help with placement, internships, aptitude resources, resume and interview tips. Try: 'How to get placed in 7th sem?' or 'Give aptitude links'.";
+            if (q.includes('7th sem') || q.includes('7th semester') || q.includes('7th')) {
+                reply = "For 7th sem placement: 1) Finish core projects & make them interview-ready. 2) Practice DSA (at least 1 hour/day). 3) Apply for internships and off-campus roles now. 4) Mock interviews & company-specific questions (2 per week). 5) Network on LinkedIn and check college placement portal.";
+            } else if (q.includes('how to get placed') || q.includes('get placed')) {
+                reply = "Start daily aptitude, solve company previous papers, practice DSA & system design (if applying for dev roles), prepare 2-3 STAR stories for HR and apply to 10 companies/week.";
+            } else if (q.includes('intern') || q.includes('internship')) {
+                reply = "Look for internships on LinkedIn, Internshala, college placement drives and company career pages. Tailor your resume for each role; include a short cover message. Apply early in the semester.";
+            } else if (q.includes('resume')) {
+                reply = "Keep resume to 1 page: headline, contact, skills (relevant), 2-3 project bullets (role, tech, outcome), internship/awards. Add GitHub links and a short summary.";
+            } else if (q.includes('interview')) {
+                reply = "For technical interviews: explain projects clearly, walk through design choices, and code by thinking aloud. For HR: be honest, use STAR for behavioral answers.";
+            } else if (q.includes('aptitude') || q.includes('links') || q.includes('practice')) {
+                reply = "Aptitude resources: IndiaBix, GeeksforGeeks aptitude, practice timed tests daily. I can also show direct links if you want.";
+            } else if (q.includes('company') && q.includes('specific')) {
+                reply = "For company-specific prep: search \"<company> placement paper\" or \"<company> interview experiences\" on GeeksforGeeks and Glassdoor; practice related topics.";
+            } else if (q.includes('communication') || q.includes('speak') || q.includes('soft skill')) {
+                reply = "Improve communication with Toastmasters, record mock talks, do 5 minutes daily speaking practice and take a short course on Coursera.";
+            } else if (q.includes('gfg') || q.includes('geeksforgeeks') || q.includes('indiabix')) {
+                reply = "IndiaBix and GeeksforGeeks are excellent for aptitude and interview questions. Use HackerRank / LeetCode for coding practice.";
+            } else if (q.includes('what should i do') || q.includes('advice')) {
+                reply = "Tell me your branch and year (or save Student Info), and your goal (placement/higher/startup) — I will give targeted steps.";
+            }
+
+            const resources = [];
+            if (q.includes('aptitude') || q.includes('practice') || q.includes('links')) {
+                resources.push('IndiaBix: https://www.indiabix.com');
+                resources.push('GfG Aptitude: https://www.geeksforgeeks.org/aptitude-questions-and-answers/');
+                resources.push('HackerRank (coding): https://www.hackerrank.com');
+                resources.push('Udemy: https://www.udemy.com');
+                resources.push('Coursera (communication): https://www.coursera.org');
+            }
+
+            setTimeout(() => {
+                appendChat('CareerBot', reply);
+                if (resources.length) {
+                    resources.forEach(r => appendChat('Resources', r));
+                }
+            }, 300);
+        }
+
+        /* ---------------- Roadmap rendering ---------------- */
+        function renderRoadmap() {
+            const branch = (document.getElementById('roadmap-branch') || {}).value || '';
+            const year = (document.getElementById('roadmap-year') || {}).value || '';
+            const out = document.getElementById('roadmap-output');
+            if (!branch || !year) { out.innerText = 'Select branch and year to view the roadmap.'; return; }
+
+            const roadmap = {
+                "CSE": {
+                    "1": ["Programming basics (C/Python)", "Discrete Mathematics", "Intro to logic & problem solving", "Join coding club"],
+                    "2": ["Data Structures & Algorithms (start)", "OOP & DB basics", "Small web/mobile mini-project", "Git & GitHub"],
+                    "3": ["Advanced DSA, System Design intro", "Internship applications (3rd sem+)", "Web/ML/Cloud elective", "Contribute to open-source or research"],
+                    "4": ["Mock interviews & coding rounds", "Company-specific prep (DSA, system design)", "Finalize resume & portfolio", "Attend placement workshops"]
+                },
+                "ECE": {
+                    "1": ["Circuit basics & calculus", "Signals & Systems intro", "Programming (C)", "Workshops & labs"],
+                    "2": ["Electronic circuits & microcontrollers", "Basic DSP/Communication", "Mini embedded projects", "Start learning Arduino/STM32"],
+                    "3": ["Embedded systems & VLSI intro", "IoT projects", "Internship applications (3rd sem+)", "Signal processing electives"],
+                    "4": ["Hardware project finalization", "Interview prep for core & embedded roles", "Resume with hardware project demos"]
+                },
+                "EEE": {
+                    "1": ["Basic circuits & physics", "Calculus & linear algebra", "Intro programming"],
+                    "2": ["Electrical machines & circuit analysis", "Control systems basics", "Lab work & small projects"],
+                    "3": ["Power systems & protection", "MATLAB/Simulink projects", "Internship hunting begins"],
+                    "4": ["Industry projects, practical exposure", "Prepare for technical interviews in power & controls"]
+                },
+                "Mechanical": {
+                    "1": ["Engineering drawing & basics", "Physics & mechanics", "CAD intro"],
+                    "2": ["Thermodynamics & materials", "Manufacturing processes", "Workshop skills & mini projects"],
+                    "3": ["Design courses, SolidWorks/CATIA", "Industry internship applications", "Robotics/automation electives"],
+                    "4": ["Capstone design & manufacturing projects", "Company-specific interviews & portfolio"]
+                },
+                "AI & DS": {
+                    "1": ["Python & basic math", "Data handling with Pandas", "Intro ML concepts"],
+                    "2": ["Statistical methods & probability", "Data visualization & projects", "Mini ML models"],
+                    "3": ["Deep Learning basics, NLP or CV electives", "Kaggle mini-projects & internships"],
+                    "4": ["Portfolio of ML projects, research or internship outcomes", "Prepare for data roles with system design basics"]
+                },
+                "IT": {
+                    "1": ["Intro programming & networks", "OS basics"],
+                    "2": ["Web development & databases", "Networking fundamentals"],
+                    "3": ["Cloud basics & security intro", "Internships in IT/Devops"],
+                    "4": ["Certifications (cloud, security), company specific prep"]
+                },
+                "Civil": {
+                    "1": ["Surveying basics & materials", "Engineering drawing"],
+                    "2": ["Strength of materials & structural basics", "AutoCAD intro"],
+                    "3": ["Site work & project planning", "Internship applications"],
+                    "4": ["Final year projects & placements in construction firms"]
+                }
+            };
+
+            const branchMap = roadmap[branch] || {};
+            const items = branchMap[year] || ['Roadmap not available for selected branch/year.'];
+            out.innerHTML = `<strong>${branch} — Year ${year} roadmap</strong><ul style="margin-top:8px">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
+        }
+
+        /* ---------------- Utility & init ---------------- */
+        function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+        function escape(s) { return escapeHtml(s); }
+        function logout() { localStorage.clear(); location.reload(); }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            const gs = document.getElementById('goal-select');
+            if (gs) gs.addEventListener('change', loadSuggestions);
+            appendChat('CareerBot', 'Hello! Ask me about placements, internships, aptitude resources or resume tips.');
+        });
+    </script>
+
+</body>
+
+</html>
